@@ -17,7 +17,7 @@ services:
       retries: 5
       start_period: 5s
     ports:
-      - "5433:5432"
+      - "${POSTGRES_EXTERNAL_PORT:-8801}:5432"
 
   azurite:
     profiles: ["attachments"]
@@ -167,13 +167,13 @@ services:
     environment:
       RUST_LOG: info
       SERVER_DATABASE_URL: postgres://remote:remote@remote-db:5432/remote
-      RELAY_LISTEN_ADDR: 0.0.0.0:8082
+      RELAY_LISTEN_ADDR: 0.0.0.0:8804
       VIBEKANBAN_REMOTE_JWT_SECRET: ${VIBEKANBAN_REMOTE_JWT_SECRET:?set in .env.remote}
     ports:
-      - "127.0.0.1:8082:8082"
+      - "127.0.0.1:8804:8804"
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:8082/health"]
+      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:8804/health"]
       interval: 5s
       timeout: 5s
       retries: 10
